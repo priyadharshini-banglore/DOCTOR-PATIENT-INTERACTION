@@ -1,0 +1,152 @@
+/* App.css */
+
+/* Root Layout */
+.app-viewport {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff5f6;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Sidebar Adjustment for Desktop */
+@media (min-width: 768px) {
+  .app-viewport {
+    padding-left: 256px; /* Space for the 64rem sidebar */
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-viewport {
+    padding-bottom: 80px; /* Space for mobile bottom nav */
+  }
+}
+
+/* Animated Background Blobs */
+.bg-blobs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blob-1 {
+  position: absolute;
+  top: -10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background-color: rgba(fce4ec, 0.4);
+  border-radius: 50%;
+  filter: blur(120px);
+}
+
+.blob-2 {
+  position: absolute;
+  bottom: -10%;
+  left: -10%;
+  width: 40%;
+  height: 40%;
+  background-color: rgba(fff1f2, 0.3);
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+/* Initialization Loader */
+.loading-screen {
+  min-height: 100vh;
+  background-color: #fff1f2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-container {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.spinner {
+  width: 6rem;
+  height: 6rem;
+  border: 6px solid #fce7f3;
+  border-top: 6px solid #db2777;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 40px rgba(219, 39, 119, 0.2);
+}
+
+.loader-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #db2777;
+  font-weight: 900;
+  font-size: 1.25rem;
+}
+
+.init-title {
+  color: #db2777;
+  font-weight: 900;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6em;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  text-align: center;
+}
+
+.init-subtitle {
+  color: #f9a8d4;
+  font-weight: 700;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+/* Main Content Area */
+.main-wrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+}
+
+.content-container {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 80rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .content-container {
+    padding: 3rem;
+  }
+}
+
+/* Selection Highlight */
+::selection {
+  background-color: #fbcfe8;
+  color: #831843;
+}
+
+/* Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

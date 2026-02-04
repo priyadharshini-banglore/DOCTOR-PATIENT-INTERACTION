@@ -1,0 +1,9 @@
+{
+  "name": "HealthBridge AI",
+  "description": "A next-generation AI-powered healthcare ecosystem featuring symptom matching, family dashboards, real-time doctor-patient communication, and emergency response.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

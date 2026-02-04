@@ -1,0 +1,232 @@
+/* pharmacyLink.css */
+
+.pharmacy-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.pharmacy-header h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.pharmacy-header p {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-top: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pharmacy-layout-grid {
+  display: grid;
+  grid-template-cols: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .pharmacy-layout-grid {
+    grid-template-cols: 2fr 1fr;
+  }
+}
+
+/* Left Column - Prescriptions */
+.rx-vault {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 2.5rem;
+  border: 1px solid #ede9fe;
+  box-shadow: 0 20px 25px -5px rgba(124, 58, 237, 0.05);
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 900;
+  color: #7c3aed;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.rx-card {
+  padding: 1.5rem;
+  border-radius: 2rem;
+  border: 2px solid #f5f3ff;
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.rx-card.status-ordered {
+  background-color: #f8fafc;
+  border-color: #f1f5f9;
+  opacity: 0.6;
+}
+
+.rx-card.status-pending {
+  background-color: #ffffff;
+}
+
+.rx-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.rx-ref-tag {
+  font-size: 10px;
+  font-weight: 900;
+  background-color: #f5f3ff;
+  color: #7c3aed;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.rx-doctor-name {
+  font-weight: 900;
+  color: #1e293b;
+  font-size: 1.125rem;
+  margin: 0.25rem 0 0 0;
+}
+
+.meds-grid {
+  display: grid;
+  grid-template-cols: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.med-item {
+  background-color: #f8fafc;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.med-item-info p { margin: 0; }
+.med-title { font-size: 11px; font-weight: 900; color: #1e293b; }
+.med-meta { font-size: 9px; font-weight: 700; color: #94a3b8; }
+
+.order-now-btn {
+  width: 100%;
+  background-color: #7c3aed;
+  color: #ffffff;
+  padding: 1rem;
+  border-radius: 1.25rem;
+  font-weight: 900;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.2);
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.order-now-btn:hover { background-color: #6d28d9; }
+.order-now-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Right Column - Tracking */
+.tracking-pane {
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 2rem;
+  border-radius: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.truck-icon-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 2.5rem;
+  opacity: 0.1;
+  font-size: 6rem;
+  pointer-events: none;
+}
+
+.tracking-steps {
+  margin-top: 2rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.tracking-steps::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.step-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.step-indicator {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  border: 4px solid #0f172a;
+  background-color: #64748b;
+  position: absolute;
+  left: -21px;
+  z-index: 2;
+}
+
+.step-indicator.complete { background-color: #10b981; }
+.step-indicator.pulse { background-color: #3b82f6; animation: pulse 2s infinite; }
+
+.eta-container {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.eta-label { font-size: 10px; font-weight: 900; color: #94a3b8; text-transform: uppercase; }
+.eta-value { font-size: 2rem; font-weight: 900; font-style: italic; color: #60a5fa; margin: 0; }
+
+.empty-order-state {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 2.5rem;
+  border: 2px dashed #e2e8f0;
+  text-align: center;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}

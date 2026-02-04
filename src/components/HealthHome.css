@@ -1,0 +1,333 @@
+/* Container & Header */
+.hh-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 4rem;
+  animation: hhFadeIn 1s ease-out;
+}
+
+@keyframes hhFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.hh-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffe4e6;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.hh-title {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #500724;
+  text-transform: uppercase;
+  font-style: italic;
+  margin: 0;
+}
+
+.hh-title span {
+  color: #db2777;
+}
+
+.hh-subtitle {
+  font-size: 9px;
+  font-weight: 900;
+  color: #f472b6;
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  margin-top: 0.5rem;
+}
+
+/* Doctor View Layout */
+.hh-doctor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  min-height: 70vh;
+}
+
+@media (min-width: 1024px) {
+  .hh-doctor-grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .hh-sidebar {
+    grid-column: span 4;
+  }
+
+  .hh-main-content {
+    grid-column: span 8;
+  }
+}
+
+/* Glassmorphism Cards */
+.hh-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(20px);
+  border-radius: 2.5rem;
+  border: 1px solid white;
+  box-shadow: 0 20px 25px -5px rgba(219, 39, 119, 0.05);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.hh-card-header {
+  padding: 1.25rem;
+  background: rgba(255, 241, 242, 0.3);
+  border-bottom: 1px solid #fff1f2;
+}
+
+.hh-card-title {
+  font-size: 10px;
+  font-weight: 900;
+  color: #500724;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin: 0;
+}
+
+/* Patient List & Appointments */
+.hh-list-container {
+  padding: 1rem;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.hh-list-item {
+  padding: 1rem;
+  background: white;
+  border: 1px solid #fff1f2;
+  border-radius: 1.25rem;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hh-list-item:hover {
+  border-color: #fbcfe8;
+}
+
+.hh-list-item.active {
+  background: #db2777;
+  color: white;
+}
+
+/* AI Triage Terminal (Dark Mode) */
+.hh-terminal {
+  background: #020617;
+  border-radius: 3.5rem;
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.hh-terminal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 400px;
+  height: 400px;
+  background: rgba(219, 39, 119, 0.1);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.hh-textarea {
+  width: 100%;
+  height: 12rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2.5rem;
+  padding: 2.5rem;
+  color: white;
+  font-size: 1.125rem;
+  outline: none;
+  resize: none;
+}
+
+/* Buttons */
+.hh-btn-primary {
+  width: 100%;
+  padding: 1.75rem;
+  background: #db2777;
+  color: white;
+  border: none;
+  border-radius: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.hh-btn-primary:disabled {
+  opacity: 0.3;
+}
+
+.hh-btn-primary:hover:not(:disabled) {
+  background: #be185d;
+}
+
+.hh-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #db2777;
+  border: 1px solid #fecdd3;
+  border-radius: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hh-btn-secondary:hover {
+  background: #fff1f2;
+}
+
+/* Doctor Selection Slots */
+.hh-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.hh-slot-btn {
+  padding: 1rem;
+  background: #fff1f2;
+  border: none;
+  border-radius: 1rem;
+  font-size: 10px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.hh-slot-btn.selected {
+  background: #db2777;
+  color: white;
+}
+
+.hh-slot-btn.unavailable {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+  border: 1px dashed #cbd5e1;
+}
+
+/* Ensure the main container expands to fill the dashboard space */
+.hh-container {
+  width: 100%;
+  max-width: 1100px;
+  /* Adjust based on your design */
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  /* Critical for layout calculation */
+}
+
+/* Fix for the squashed doctor selection view */
+.hh-doctor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /* Better than fixed cols */
+  gap: 2rem;
+  width: 100%;
+}
+
+/* Ensure the cards have room to breathe */
+.hh-card {
+  width: 100%;
+  min-height: 200px;
+  background: white;
+  border-radius: 3rem;
+  padding: 2.5rem;
+  border: 4px solid #fff1f2;
+}
+
+/* Ensure the dark terminal doesn't collapse */
+.hh-terminal {
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Center the doctor dashboard area */
+.hh-doctor-dashboard {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Scrollable area if there are many appointments */
+.appointment-list-wrapper {
+  max-height: 500px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.appointment-list-wrapper::-webkit-scrollbar {
+  width: 4px;
+}
+
+.appointment-list-wrapper::-webkit-scrollbar-thumb {
+  background: #db2777;
+  border-radius: 10px;
+}
+
+.hh-list-item {
+  transition: transform 0.2s ease;
+}
+
+.hh-list-item:hover {
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.doctor-appt-row {
+  background: rgba(255, 255, 255, 0.05) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 1rem;
+  border-left: 4px solid #db2777;
+}
+
+.appt-patient-name {
+  color: white;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.appt-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.appt-time-tag {
+  color: #db2777;
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.mini-btn {
+  padding: 6px 12px !important;
+  font-size: 10px !important;
+  width: auto !important;
+}
